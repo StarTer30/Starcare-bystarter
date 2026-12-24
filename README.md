@@ -14,7 +14,7 @@ Aplikasi Windows ringan untuk melihat kondisi laptop, membersihkan sampah, dan m
 
 ## Cara pasang
 
-1. [Unduh StarCare-Setup.exe](https://github.com/fakeakun1910/Starcare-bystarter/releases/latest/download/StarCare-Setup.exe).
+1. [Unduh StarCare-Setup.exe](https://github.com/StarTer30/Starcare-bystarter/releases/latest/download/StarCare-Setup.exe).
 2. Klik dua kali, lalu ikuti langkahnya. Tidak perlu izin administrator.
 3. Buka **Star Care** dari desktop atau Start Menu.
 

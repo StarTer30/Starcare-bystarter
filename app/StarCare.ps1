@@ -3,8 +3,9 @@
 param([string[]]$Folder, [int]$Port = 0)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
-$Version = '1.3.0'
-$Repo = 'fakeakun1910/Starcare-bystarter'
+$Version = '1.3.1'
+# Nomor tetap repo StarTer30/Starcare-bystarter: tidak berubah walau nama akun atau repo diganti
+$RepoId = 1509706200
 $AppFiles = 'StarCare.ps1', 'tampilan.html', 'Star Care.bat', 'LISENSI-PIHAK-KETIGA.txt'
 $script:Quit = $false
 
@@ -411,7 +412,7 @@ function Get-Scan([bool]$results, $q) {
 
 function Get-Release {
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-    $r = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases/latest" -Headers @{ 'User-Agent' = 'StarCare' } -TimeoutSec 8
+    $r = Invoke-RestMethod -Uri "https://api.github.com/repositories/$RepoId/releases/latest" -Headers @{ 'User-Agent' = 'StarCare' } -TimeoutSec 8
     $v = ([string]$r.tag_name) -replace '^v', ''
     $a = @($r.assets | Where-Object { $_.name -eq 'StarCare.zip' })[0]
     @{ version = $v; newer = ([version]$v -gt [version]$Version); notes = [string]$r.body; url = [string]$a.browser_download_url; digest = [string]$a.digest }
@@ -426,7 +427,7 @@ function Install-Update {
     if ([Scanner]::Running) { throw 'Tunggu pemindaian selesai dulu.' }
     $r = Get-Release
     if (-not $r.newer) { throw 'Sudah memakai versi terbaru.' }
-    if (-not $r.url.StartsWith("https://github.com/$Repo/releases/download/")) { throw 'Alamat unduhan tidak dikenal.' }
+    if ($r.url -notmatch '^https://github\.com/[A-Za-z0-9-]+/[A-Za-z0-9._-]+/releases/download/v[0-9.]+/StarCare\.zip$') { throw 'Alamat unduhan tidak dikenal.' }
     if ($r.digest -notmatch '^sha256:[0-9a-f]{64}$') { throw 'Sidik jari berkas pembaruan tidak tersedia.' }
     $tmp = Join-Path ([IO.Path]::GetTempPath()) ('starcare-' + [guid]::NewGuid().ToString('N'))
     $null = New-Item -ItemType Directory -Path $tmp
