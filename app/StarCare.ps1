@@ -4,7 +4,7 @@ param([string[]]$Folder, [int]$Port = 0)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $Version = '1.0.0'
-$Repo = 'fakeakun1910/StarCare_ByStarTer'
+$Repo = 'fakeakun1910/Starcare-bystarter'
 $AppFiles = 'StarCare.ps1', 'tampilan.html', 'Star Care.bat', 'LISENSI-PIHAK-KETIGA.txt'
 $script:Quit = $false
 
