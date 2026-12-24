@@ -3,7 +3,7 @@
 param([string[]]$Folder, [int]$Port = 0)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
-$Version = '1.0.0'
+$Version = '1.1.0'
 $Repo = 'fakeakun1910/Starcare-bystarter'
 $AppFiles = 'StarCare.ps1', 'tampilan.html', 'Star Care.bat', 'LISENSI-PIHAK-KETIGA.txt'
 $script:Quit = $false
@@ -443,6 +443,9 @@ function Install-Update {
         try { foreach ($f in $AppFiles) { Copy-Item -LiteralPath (Join-Path $src $f) -Destination $PSScriptRoot -Force } }
         catch { Get-ChildItem -LiteralPath $old | Copy-Item -Destination $PSScriptRoot -Force; throw 'Gagal mengganti berkas. Versi lama tetap dipakai.' }
     } finally { Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue }
+    # Perbarui nomor versi di daftar aplikasi Windows bila dipasang lewat installer
+    $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\StarCare'
+    try { if (Test-Path $key) { Set-ItemProperty -Path $key -Name DisplayVersion -Value $r.version } } catch { }
     Start-Process powershell.exe -WindowStyle Hidden -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"' + (Join-Path $PSScriptRoot 'StarCare.ps1') + '"')
     $script:Quit = $true
     @{ version = $r.version }
