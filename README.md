@@ -1,6 +1,6 @@
 # Star Care
 
-Aplikasi Windows ringan untuk melihat kondisi laptop, membersihkan sampah, dan menemukan file besar serta duplikat. Dibuat oleh **starcorp**.
+Aplikasi Windows ringan untuk melihat kondisi laptop, membersihkan sampah, dan menemukan file besar serta duplikat. Dibuat oleh **StarTer**.
 
 ![Halaman Kondisi Star Care](docs/kondisi.png)
 
@@ -24,7 +24,7 @@ Untuk Windows 10 atau 11. Tidak perlu instal. Aplikasi ini belum ditandatangani 
 - File besar dan duplikat dipindahkan ke Recycle Bin. Tombol **Bersihkan** di halaman Sampah menghapus permanen setelah konfirmasi.
 - File sistem dan aplikasi tidak bisa dihapus dari Star Care, dan satu salinan duplikat selalu disisakan.
 - Duplikat bisa saja masih dipakai sebuah proyek. Periksa lokasinya sebelum menghapus.
-- Skor kesehatan adalah perkiraan buatan starcorp, bukan standar resmi: baterai 30%, kondisi disk 25%, ruang disk 25%, memori 10%, antivirus 10%.
+- Skor kesehatan adalah perkiraan buatan StarTer, bukan standar resmi: baterai 30%, kondisi disk 25%, ruang disk 25%, memori 10%, antivirus 10%.
 
 ## Privasi
 
@@ -48,4 +48,4 @@ Merilis versi baru: naikkan `$Version` di `app/StarCare.ps1`, buat ZIP berisi fo
 
 ## Lisensi
 
-Hak cipta (c) 2026 starcorp. Lisensi library yang dipakai ada di `app/LISENSI-PIHAK-KETIGA.txt`.
+Hak cipta (c) 2026 StarTer. Lisensi library yang dipakai ada di `app/LISENSI-PIHAK-KETIGA.txt`.

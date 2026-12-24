@@ -1,4 +1,4 @@
-# Star Care oleh starcorp
+# Star Care oleh StarTer
 # Semua pemeriksaan berjalan lokal. Internet hanya dipakai untuk mengecek versi baru di GitHub.
 param([string[]]$Folder, [int]$Port = 0)
 $ErrorActionPreference = 'Stop'
