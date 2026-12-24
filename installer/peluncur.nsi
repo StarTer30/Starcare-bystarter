@@ -5,11 +5,11 @@ OutFile "Star Care.exe"
 Icon "starcare.ico"
 SilentInstall silent
 RequestExecutionLevel user
-VIProductVersion "1.2.0.0"
+VIProductVersion "1.3.0.0"
 VIAddVersionKey "ProductName" "Star Care"
 VIAddVersionKey "CompanyName" "StarTer"
 VIAddVersionKey "FileDescription" "Star Care"
-VIAddVersionKey "FileVersion" "1.2.0"
+VIAddVersionKey "FileVersion" "1.3.0"
 VIAddVersionKey "LegalCopyright" "(c) 2026 StarTer"
 Section
   ; Program ini 32-bit; Sysnative membuka PowerShell 64-bit bawaan Windows

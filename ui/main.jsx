@@ -5,7 +5,7 @@ import {Btn,Panel,Bar} from './ui';
 import {AlertDialog,Checkbox,Select,Tabs} from 'radix-ui';
 import {motion,MotionConfig} from 'motion/react';
 import {Treemap,ResponsiveContainer,Tooltip} from 'recharts';
-import {Activity,Trash2,HardDrive,Copy,RefreshCw,FolderOpen,Check,TriangleAlert,CircleCheck,ScanSearch,Square,BatteryMedium,MemoryStick,Cpu,ShieldCheck,ShieldAlert,Wrench,Download,ArrowDownUp,ChevronDown,X} from 'lucide-react';
+import {Activity,Trash2,HardDrive,Copy,RefreshCw,FolderOpen,Check,TriangleAlert,CircleCheck,ScanSearch,Square,BatteryMedium,MemoryStick,Cpu,ShieldCheck,ShieldAlert,Wrench,Download,Heart,Smartphone,ArrowDownUp,ChevronDown,X} from 'lucide-react';
 import {api,fmt,num,split,KINDS,kind,isAsset} from './lib';
 const Tick=p=><Checkbox.Root {...p} className="grid size-5 shrink-0 place-items-center rounded-md border-[1.5px] border-mute/60 bg-white/60 disabled:opacity-35 data-[state=checked]:border-main data-[state=checked]:bg-main"><Checkbox.Indicator><Check size={14} strokeWidth={3.5} color="#fff"/></Checkbox.Indicator></Checkbox.Root>;
 const Head=({t,s,children})=><div className="mb-5 flex flex-wrap items-end justify-between gap-3"><div><h1 className="text-[34px] font-medium leading-tight tracking-[-.03em]">{t}</h1>{s&&<p className="text-mute">{s}</p>}</div><div className="flex items-center gap-3">{children}<Merek/></div></div>;
@@ -54,7 +54,13 @@ function Dup({r,q,setQ,ask,run,remove}){const[sel,setSel]=useState(new Set());
 
 import bintang from './bintang.webp?inline';
 import latar from './latar.webp?inline';
-const NAV=[['home','Kondisi',Activity],['sampah','Sampah',Trash2],['besar','File besar',HardDrive],['dup','Duplikat',Copy]];
+import qris from './qris.png?inline';
+const Dukung=()=><><Head t="Dukung pengembang" s="Star Care gratis dipakai."/>
+ <Panel className="mx-auto grid max-w-[860px] items-center gap-9 p-8! md:grid-cols-[340px_1fr]">
+  <div className="rounded-3xl bg-white p-4 text-center shadow-lg shadow-[#2b2f6b]/15"><img src={qris} alt="Kode QRIS StarTer, Service" className="w-full [image-rendering:pixelated]"/><div className="text-lg font-semibold">StarTer, Service</div><div className="text-[13px] text-mute tabular-nums">NMID ID1026673004648</div></div>
+  <div><h2 className="text-2xl font-medium leading-snug tracking-tight">Terbantu dengan Star Care? Kamu bisa mendukung pengembangannya lewat QRIS.</h2><p className="mt-3 text-mute">Berapa pun berarti, dan sepenuhnya sukarela. Semua fitur tetap sama.</p>
+   <ol className="mt-6 space-y-3">{[[Smartphone,'Buka aplikasi bank atau e-wallet di HP.'],[ScanSearch,'Pindai kode QRIS ini, lalu isi nominalnya.'],[ShieldCheck,'Pastikan nama penerimanya StarTer, Service.']].map(([I,x])=><li key={x} className="flex items-center gap-3"><span className="glass-aktif grid size-10 shrink-0 place-items-center rounded-full"><I size={18} strokeWidth={1.7}/></span>{x}</li>)}</ol></div></Panel></>;
+const NAV=[['home','Kondisi',Activity],['sampah','Sampah',Trash2],['besar','File besar',HardDrive],['dup','Duplikat',Copy],['dukung','Dukung pengembang',Heart]];
 function App(){const[tab,go]=useState('home'),[d,setD]=useState(null),[err,setErr]=useState(''),[s,setS]=useState(null),[pick,setPick]=useState([]),[dlg,setDlg]=useState(null),res=useRef(),[up,setUp]=useState(null),[q,setQ0]=useState({sort:'boros',limit:200}),qr=useRef(q);
  const hasil=async()=>setS(await api('results',qr.current)),setQ=v=>{qr.current=v;setQ0(v);run(hasil)};
  const ask=o=>new Promise(r=>{res.current=r;setDlg({...o,open:true})}),shut=v=>{setDlg(x=>({...x,open:false}));res.current?.(v);res.current=null};
@@ -72,6 +78,7 @@ function App(){const[tab,go]=useState('home'),[d,setD]=useState(null),[err,setEr
   <Tabs.Content value="home">{err?<Panel className="text-bad">{err}</Panel>:d?<Home {...{d,go}} reload={health}/>:<Wait t="Membaca kondisi laptop"/>}</Tabs.Content>
   <Tabs.Content value="sampah"><Junk {...P}/></Tabs.Content>
   <Tabs.Content value="besar"><Head t="File besar" s="Diurutkan menurut ruang yang benar-benar terpakai di disk."/>{scan}{ready&&<Big r={s} {...P}/>}</Tabs.Content>
+  <Tabs.Content value="dukung"><Dukung/></Tabs.Content>
   <Tabs.Content value="dup"><Head t="File duplikat" s="Isinya sama persis walau namanya beda, minimal 1 MB."/>{scan}{ready&&<Dup r={s} {...{q,setQ}} {...P}/>}</Tabs.Content></main></Tabs.Root>
  <AlertDialog.Root open={!!dlg?.open} onOpenChange={o=>!o&&shut(false)}><AlertDialog.Portal><AlertDialog.Overlay className="fixed inset-0 z-50 bg-[#2b2d42]/25 backdrop-blur-md"/><AlertDialog.Content className="fixed left-1/2 top-1/2 z-50 w-[min(460px,92vw)] -translate-x-1/2 -translate-y-1/2 rounded-3xl glass bg-white/80! p-7"><AlertDialog.Title className="text-xl font-medium tracking-tight">{dlg?.t}</AlertDialog.Title><AlertDialog.Description className="mb-6 mt-2 whitespace-pre-line text-mute [overflow-wrap:anywhere]">{dlg?.s}</AlertDialog.Description>
   <div className="flex justify-end gap-2">{!dlg?.info&&<AlertDialog.Cancel asChild><Btn>Batal</Btn></AlertDialog.Cancel>}<Btn pri onClick={()=>shut(true)}>{dlg?.ok||'Oke'}</Btn></div></AlertDialog.Content></AlertDialog.Portal></AlertDialog.Root></MotionConfig>}

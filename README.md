@@ -10,6 +10,7 @@ Aplikasi Windows ringan untuk melihat kondisi laptop, membersihkan sampah, dan m
 - **Sampah:** ukuran Recycle Bin, file sementara, dan cache.
 - **File besar:** 100 file yang paling banyak memakai ruang di disk.
 - **Duplikat:** file minimal 1 MB yang isinya sama persis, bisa diurutkan dan dipilih.
+- **Dukung pengembang:** donasi sukarela lewat QRIS atas nama StarTer, Service.
 
 ## Cara pasang
 
