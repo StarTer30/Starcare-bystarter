@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@font-face{font-family:"Geist";font-weight:100 900;src:url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2")}
+@theme{--font-sans:"Geist","Segoe UI",sans-serif;
+--color-ink:#17181d;--color-mute:#5f636e;--color-line:#17181d14;
+--color-main:#17181d;--color-ok:#1b7a60;--color-warn:#96590f;--color-bad:#b83a4b}
+body{color:var(--color-ink);font-size:15px;background:#eef0fa}
+#root{isolation:isolate}
+/* Latar lembut yang diam; panel kaca mengaburkannya */
+#root::before{content:"";position:fixed;inset:0;z-index:-1;background:
+radial-gradient(38% 52% at 8% 12%,#d3defa 0,#d3defa00 100%),radial-gradient(42% 55% at 88% 8%,#fbe3d6 0,#fbe3d600 100%),
+radial-gradient(48% 60% at 72% 92%,#dcefe4 0,#dcefe400 100%),radial-gradient(40% 55% at 22% 96%,#ecebf4 0,#ecebf400 100%),#f2f3f5}
+b{font-weight:500}
+@utility glass{background:linear-gradient(140deg,#ffffffc9,#ffffff80);border:1px solid #ffffffc4;box-shadow:0 14px 40px -18px #1e254433,inset 0 1px 0 #fff;backdrop-filter:blur(22px) saturate(1.35)}
+@utility glass-flat{background:#ffffff80;border:1px solid #ffffffc4}
+button:not(:disabled){cursor:pointer}:focus-visible{outline:2px solid #4b74ee;outline-offset:2px}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:#2b2d4230;border-radius:9px;border:2px solid transparent;background-clip:content-box}
+@media(prefers-reduced-transparency:reduce){.glass,.glass-flat{background:#f8f8fd;backdrop-filter:none}}
