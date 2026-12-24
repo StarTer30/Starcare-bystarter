@@ -20,7 +20,7 @@ export function analyse(d){const b=d.battery,ram=d.ramTotal?100*(1-d.ramFree/d.r
  if(bh&&bh<80)n.push([bh<50?'bad':'warn','Baterai mulai menurun',`Kapasitas tinggal ${Math.round(bh)}% dari kondisi baru.`]);
  if(ram>85)n.push(['warn','Memori hampir penuh','Tutup aplikasi yang tidak dipakai.']);
  if(d.uptimeHours>168)n.push(['warn',`${Math.floor(d.uptimeHours/24)} hari belum di-restart`,'Restart bisa membuatnya lebih ringan.']);
- const ls=d.drives.map(dl);
+ n.sort((x,y)=>(y[0]=='bad')-(x[0]=='bad'));const ls=d.drives.map(dl);
  // Skor 0-100: tiap bagian punya bobot; bagian yang tidak terbaca tidak ikut dihitung
  const minFree=Math.min(...d.drives.map(x=>x.size?100*x.free/x.size:100),100),known=d.physical.filter(p=>p.health&&!/^unknown$/i.test(p.health));
  const parts=[[30,bh||null,'Baterai'],[25,known.length?(sick.length?0:100):null,'Kondisi disk'],[25,Math.min(100,minFree*5),'Ruang disk'],[10,Math.max(0,Math.min(100,(95-ram)*4)),'Memori'],[10,d.antivirus==null?null:d.antivirus?100:0,'Antivirus']].filter(p=>p[1]!=null);

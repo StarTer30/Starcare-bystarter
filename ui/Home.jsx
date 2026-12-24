@@ -2,14 +2,12 @@ import {useState,useEffect,useMemo} from 'react';
 import {motion} from 'motion/react';
 import {AreaChart,Area,YAxis,CartesianGrid,ResponsiveContainer,Tooltip} from 'recharts';
 import {ArrowUpRight,RefreshCw,TriangleAlert,CircleCheck,ShieldCheck,ShieldAlert,Clock,BatteryCharging,BatteryMedium,ScanSearch} from 'lucide-react';
-import {Btn,Panel} from './ui';
+import {Btn,Panel,Merek} from './ui';
 import {api,fmt,num,HEX,analyse} from './lib';
 import Hero from './Hero';
 // Warna kartu mengikuti status: hijau aman, oranye perlu perhatian, merah masalah
-const MESH={ok:'radial-gradient(90% 80% at 12% 10%,#b5e3b4 0,transparent 100%),radial-gradient(80% 90% at 95% 95%,#dff0c4 0,transparent 100%),#e3f3e0',
- warn:'radial-gradient(85% 80% at 30% 35%,#ffbd85 0,transparent 100%),radial-gradient(80% 80% at 95% 5%,#fbe7a6 0,transparent 100%),#ffe6d3',
- bad:'radial-gradient(85% 85% at 25% 30%,#ffa99f 0,transparent 100%),radial-gradient(80% 80% at 95% 95%,#ffd3b8 0,transparent 100%),#ffe0dc',
- biru:'radial-gradient(85% 85% at 85% 15%,#cbd9ff 0,transparent 100%),radial-gradient(70% 70% at 10% 95%,#e8defb 0,transparent 100%),#f1f4fc'};
+const kaca=(a,b)=>`linear-gradient(145deg,#ffffffa6 0%,${a} 48%,${b} 100%)`;
+const MESH={ok:kaca('#8fe0a24d','#5fcf8a73'),warn:kaca('#ffc07a5c','#ff9d4d80'),bad:kaca('#ff9d9d5c','#ff6f7f80'),biru:kaca('#a9b8ff4d','#a58cff70')};
 const WORD={ok:'Normal',warn:'Perlu perhatian',bad:'Bermasalah'};
 const STATE={ok:'Laptopmu sehat.',warn:'Laptopmu perlu perhatian.',bad:'Peringatan: laptopmu tidak sehat.'};
 const Card=({t,v,u,mesh,go,foot,children})=>{const T=go?'button':'div';return <T onClick={go} className="glass group flex h-[200px] min-w-0 flex-col rounded-[22px] p-4.5 text-left" style={mesh?{background:MESH[mesh]}:undefined}>
@@ -37,7 +35,7 @@ export default function Home({d,go,reload}){
   <div className="glass mt-3 grid grid-cols-3 divide-x divide-line rounded-[22px] py-4">{[[Clock,up,'Sejak restart'],[b?.plugged?BatteryCharging:BatteryMedium,b?b.percent+'%':'-',b?(b.plugged?'Isi, sedang dicas':'Isi baterai'):'Tanpa baterai'],[d.antivirus===false?ShieldAlert:ShieldCheck,d.antivirus==null?'-':d.antivirus?'Aktif':'Mati','Antivirus']].map(([I,v,t])=><div key={t} className="px-5"><div className="text-2xl font-semibold tracking-tight tabular-nums">{v}</div><div className="mt-0.5 flex items-center gap-1.5 text-[13px] text-mute"><I size={15} strokeWidth={1.7}/>{t}</div></div>)}</div>
  </section>
  <section className="min-w-0">
-  <div className="mb-4 flex items-center justify-end gap-4 text-sm text-mute"><span className="truncate">{[d.model,d.os.replace('Microsoft ','')].filter(Boolean).join(', ')}</span><span className="whitespace-nowrap">{new Date().toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</span><Btn icon={RefreshCw} onClick={reload}>Periksa ulang</Btn></div>
+  <div className="mb-4 flex items-center justify-end gap-4 text-sm text-mute"><span className="truncate">{[d.model,d.os.replace('Microsoft ','')].filter(Boolean).join(', ')}</span><span className="whitespace-nowrap">{new Date().toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</span><Btn icon={RefreshCw} onClick={reload}>Periksa ulang</Btn><Merek/></div>
   <div className="grid grid-cols-2 gap-3.5 md:grid-cols-3">
    {b&&<Card t="Kesehatan baterai" v={Math.round(a.bh||b.percent)} u={a.bh?'% dari kondisi baru':'% isi baterai'} mesh={a.lv.bat} foot={<><span>{{ok:'Normal',warn:'Menurun',bad:'Lemah'}[a.lv.bat]}</span>{b.cycles>0&&<span>{num(b.cycles)} siklus</span>}</>}><Gauge v={a.bh||b.percent}/></Card>}
    {d.drives.map(x=>{const[v,u]=fmt(x.free).split(' '),p=x.size?100*(1-x.free/x.size):0;return <Card key={x.id} t={`Disk ${x.id} ${x.label}`} v={v} u={`${u} tersisa dari ${fmt(x.size)}`} mesh={a.dl(x)} go={()=>go('besar')} foot={<><span>Terisi</span><span>{Math.round(p)}%</span></>}><Ticks v={p}/></Card>})}

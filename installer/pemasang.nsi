@@ -1,6 +1,6 @@
 Unicode true
 !include "MUI2.nsh"
-!define VER "1.1.0"
+!define VER "1.2.0"
 !define KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\StarCare"
 Name "Star Care"
 OutFile "StarCare-Setup.exe"
