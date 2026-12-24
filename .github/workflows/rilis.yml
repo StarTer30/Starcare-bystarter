@@ -1,0 +1,31 @@
+name: Buat rilis
+
+# Dijalankan manual dari tab Actions. Nomor versi diambil dari app/StarCare.ps1.
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  rilis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pasang NSIS
+        run: sudo apt-get update && sudo apt-get install -y nsis zip
+      - name: Rakit pemasang dan ZIP
+        run: |
+          set -euo pipefail
+          VER=$(sed -n "s/^\$Version = '\([0-9.]*\)'.*/\1/p" app/StarCare.ps1)
+          grep -q "\"$VER\"" installer/pemasang.nsi || { echo "Versi di pemasang.nsi tidak sama dengan $VER"; exit 1; }
+          echo "VER=$VER" >> "$GITHUB_ENV"
+          (cd installer && makensis -V2 peluncur.nsi && makensis -V2 pemasang.nsi)
+          cp -r app StarCare && zip -rq StarCare.zip StarCare
+          sha256sum StarCare.zip installer/StarCare-Setup.exe
+      - name: Terbitkan rilis
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VER" StarCare.zip installer/StarCare-Setup.exe \
+            --target "$GITHUB_SHA" --title "Star Care $VER" \
+            --notes "Unduh StarCare-Setup.exe, klik dua kali, lalu ikuti langkahnya."

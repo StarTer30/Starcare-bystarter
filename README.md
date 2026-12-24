@@ -50,9 +50,7 @@ Salin `ui/dist/index.html` ke `app/tampilan.html`.
 Merilis versi baru:
 
 1. Naikkan nomor versi di `app/StarCare.ps1`, `installer/peluncur.nsi`, dan `installer/pemasang.nsi`.
-2. Di folder `installer`, jalankan `makensis peluncur.nsi`, lalu `makensis pemasang.nsi`.
-3. Buat `StarCare.zip` berisi folder `StarCare` dengan isi `app/`.
-4. Buat rilis dengan tag seperti `v1.2.0` dan unggah **kedua** berkas: `StarCare-Setup.exe` untuk pengguna baru, `StarCare.zip` untuk tombol **Perbarui**.
+2. Buka tab **Actions** > **Buat rilis** > **Run workflow**. GitHub merakit `StarCare-Setup.exe` dan `StarCare.zip`, lalu menerbitkannya di **Releases**.
 
 ## Lisensi
 
